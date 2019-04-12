@@ -52,7 +52,7 @@ docker build . -f esp-rtos-dockerfile -t esp-rtos
 ```
 6. Clone `esp-open-rtos` repository:
 ```shell
-git clone https://github.com/SuperHouse/esp-open-rtos.git
+git clone --recursive https://github.com/SuperHouse/esp-open-rtos.git
 ```
 7. Install esptool.py:
 ```shell
@@ -60,7 +60,7 @@ pip install esptool
 ```
 8. Clone `esp-homekit-demo` repository:
 ```shell
-git clone https://github.com/maximkulkin/esp-homekit-demo.git
+git clone --recursive https://github.com/maximkulkin/esp-homekit-demo.git
 ```
 9. Setup enviroment variables:
 ```shell
