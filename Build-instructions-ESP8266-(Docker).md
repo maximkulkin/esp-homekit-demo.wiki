@@ -68,7 +68,9 @@ export SDK_PATH=`pwd`/esp-open-rtos
 export ESPPORT=/dev/tty.SLAB_USBtoUART
 ```
 To find out what is the name of your USB device to put to ESPPORT environment variable, first do `ls /dev/tty.*` before you connect your ESP8266 to USB, then do same command after you have connected it to USB and notice which new device has appeared.
-10. To build an example, first change into `esp-homekit-demo` directory (into it's root directory:
+
+10. [Configure settings](https://github.com/maximkulkin/esp-homekit-demo/wiki/Configuration)
+11. To build an example, first change into `esp-homekit-demo` directory (into it's root directory:
 ```shell
 cd esp-homekit-demo
 ```
