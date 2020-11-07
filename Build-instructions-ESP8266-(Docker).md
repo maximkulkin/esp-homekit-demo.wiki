@@ -3,7 +3,7 @@ Here is build setup that I use. Note that you need Docker, python2.7 and python 
 1. Create an empty directory and change into it.
 2. Create a file `esp-sdk-dockerfile` with following content:
 ```Docker
-FROM ubuntu:16.04 as builder
+FROM ubuntu:18.04 as builder
 
 RUN groupadd -g 1000 docker && useradd docker -u 1000 -g 1000 -s /bin/bash --no-create-home
 RUN mkdir /build && chown docker:docker /build
@@ -20,7 +20,7 @@ RUN su docker -c " \
 "
 
 
-FROM ubuntu:16.04
+FROM ubuntu:18.04
 
 RUN apt-get update && apt-get install -y make python python-serial
 
@@ -29,7 +29,7 @@ ENV PATH /opt/xtensa-lx106-elf/bin:$PATH
 ```
 3. Create a file `esp-rtos-dockerfile` with following content:
 ```Docker
-FROM ubuntu:16.04 as builder
+FROM ubuntu:18.04 as builder
 
 RUN apt-get update && apt-get install -y git
 
