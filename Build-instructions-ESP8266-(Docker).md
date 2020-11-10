@@ -5,6 +5,8 @@ Here is build setup that I use. Note that you need Docker, python2.7 and python 
 ```Docker
 FROM ubuntu:18.04 as builder
 
+ENV DEBIAN_FRONTEND=noninteractive
+
 RUN groupadd -g 1000 docker && useradd docker -u 1000 -g 1000 -s /bin/bash --no-create-home
 RUN mkdir /build && chown docker:docker /build
 
@@ -22,6 +24,7 @@ RUN su docker -c " \
 
 FROM ubuntu:18.04
 
+ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y make python python-serial
 
 COPY --from=builder /build/esp-open-sdk/xtensa-lx106-elf /opt/xtensa-lx106-elf
