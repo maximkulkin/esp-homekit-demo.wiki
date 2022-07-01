@@ -65,7 +65,7 @@ index 5d512fe8..bf9c30f3 100644
 ```
 4. Create a file `esp-rtos-dockerfile` with following content:
 ```Docker
-FROM ubuntu:18.04 as builder
+FROM ubuntu:20.04 as builder
 
 RUN apt-get update && apt-get install -y git
 
@@ -73,6 +73,8 @@ RUN git clone --recursive https://github.com/Superhouse/esp-open-rtos.git /opt/e
 
 
 FROM esp-sdk:latest
+
+RUN apt-get update && apt-get install -y python3 python-is-python3
 
 COPY --from=builder /opt/esp-open-rtos /opt/esp-open-rtos
 
